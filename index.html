@@ -3,112 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KI Capital — Patient Long-Term Capital &amp; Compounding Knowledge</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<title>KI Capital — Patient Long-Term Capital</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-  :root {
-    --bg-paper: #FAF9F6;
-    --bg-card: #FFFFFF;
-    --bg-subtle: #F2F0E8;
-    --text-primary: #1E293B;
-    --text-secondary: #475569;
-    --text-muted: #64748B;
-    --ki-teal: #0F4C5C;
-    --ki-teal-light: #E6F0F2;
-    --border-hairline: #E2E0D8;
-    --regime-green: #15803D;
-    --regime-yellow: #B45309;
-    --regime-orange: #C2410C;
-    --regime-red: #B91C1C;
-  }
+  :root { --bg: #FAF9F6; --card: #FFFFFF; --subtle: #F2F0E8; --ink: #1E293B; --muted: #475569; --teal: #0F4C5C; --tint: #E6F0F2; --line: #E2E0D8; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg-paper); color: var(--text-primary); font-family: 'Inter', sans-serif; line-height: 1.7; }
-  header { background: var(--bg-paper); border-bottom: 1px solid var(--border-hairline); position: sticky; top: 0; z-index: 100; }
-  .nav-container { max-width: 1040px; margin: 0 auto; padding: 1.1rem 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-  .brand { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; }
-  .brand-mark { width: 34px; height: 34px; background: var(--ki-teal); color: #FAF9F6; font-family: 'Newsreader', serif; font-weight: 600; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
-  .brand-name { font-family: 'Newsreader', serif; font-size: 1.4rem; font-weight: 600; color: var(--text-primary); }
-  .tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-  .tab-btn { background: transparent; border: none; color: var(--text-secondary); font-family: 'Inter', sans-serif; font-size: 0.9rem; font-weight: 500; padding: 0.45rem 0.9rem; border-radius: 6px; cursor: pointer; transition: 0.2s; }
-  .tab-btn:hover { color: var(--ki-teal); background: var(--bg-subtle); }
-  .tab-btn.active { background: var(--ki-teal); color: #FFFFFF; }
-  main { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
-  .page-view { display: none; }
-  .page-view.active { display: block; }
-  .hero-eyebrow { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ki-teal); font-weight: 600; margin-bottom: 0.75rem; }
-  .hero-title { font-family: 'Newsreader', serif; font-size: clamp(1.9rem, 4vw, 2.65rem); font-weight: 500; line-height: 1.24; color: var(--text-primary); margin-bottom: 2rem; max-width: 780px; }
-  .manifesto-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-left: 4px solid var(--ki-teal); border-radius: 6px; padding: 2rem 2.25rem; margin-bottom: 2.5rem; }
-  .manifesto-card p { font-family: 'Newsreader', serif; font-size: 1.22rem; line-height: 1.75; color: var(--text-primary); margin-bottom: 1.2rem; }
-  .manifesto-card p:last-child { margin-bottom: 0; }
-  .quotes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
-  .quote-box { background: var(--bg-subtle); border: 1px solid var(--border-hairline); border-radius: 6px; padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; }
-  .quote-text { font-family: 'Newsreader', serif; font-style: italic; font-size: 1.1rem; color: var(--text-primary); line-height: 1.65; margin-bottom: 1rem; }
-  .quote-author { font-size: 0.85rem; font-weight: 600; color: var(--ki-teal); }
-  .section-divider-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 600; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-hairline); }
-  .desk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.1rem; }
-  .desk-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 6px; padding: 1.4rem; cursor: pointer; transition: 0.2s; }
-  .desk-card:hover { border-color: var(--ki-teal); transform: translateY(-2px); }
-  .desk-card h3 { font-family: 'Newsreader', serif; font-size: 1.2rem; color: var(--ki-teal); margin-bottom: 0.4rem; }
-  .desk-card p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; }
-  .report-header { border-bottom: 1px solid var(--border-hairline); padding-bottom: 1.5rem; margin-bottom: 2rem; }
-  .report-meta { font-size: 0.85rem; color: var(--ki-teal); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.4rem; }
-  .report-title { font-family: 'Newsreader', serif; font-size: 2.1rem; font-weight: 500; color: var(--text-primary); margin-bottom: 0.5rem; }
-  .report-subtitle { color: var(--text-secondary); font-size: 1rem; }
-  .verdict-banner { background: var(--ki-teal-light); border-left: 4px solid var(--ki-teal); padding: 1.2rem 1.5rem; border-radius: 4px; margin-bottom: 2rem; font-size: 0.98rem; }
-  .verdict-banner strong { color: var(--ki-teal); }
-  .report-card { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 6px; padding: 1.75rem 2rem; margin-bottom: 1.5rem; overflow-x: auto; }
-  .report-card h3 { font-family: 'Newsreader', serif; font-size: 1.35rem; color: var(--text-primary); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--bg-subtle); }
-  table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
-  th { text-align: left; font-weight: 600; color: var(--text-secondary); border-bottom: 1px solid var(--border-hairline); padding: 0.65rem 0.75rem; background: var(--bg-paper); }
-  td { padding: 0.7rem 0.75rem; border-bottom: 1px solid var(--bg-subtle); color: var(--text-primary); }
-  .badge { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
-  .badge-green { background: #DCFCE7; color: var(--regime-green); }
-  .badge-yellow { background: #FEF3C7; color: var(--regime-yellow); }
-  .badge-orange { background: #FFEDD5; color: var(--regime-orange); }
-  .badge-red { background: #FEE2E2; color: var(--regime-red); }
-  .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
-  .filter-pill { background: var(--bg-card); border: 1px solid var(--border-hairline); color: var(--text-secondary); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.85rem; cursor: pointer; }
-  .filter-pill.active, .filter-pill:hover { background: var(--ki-teal); color: #FFFFFF; border-color: var(--ki-teal); }
-  .read-item { background: var(--bg-card); border: 1px solid var(--border-hairline); border-radius: 6px; padding: 1.5rem 1.75rem; margin-bottom: 1.1rem; }
-  .read-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
-  .read-title { font-family: 'Newsreader', serif; font-size: 1.25rem; font-weight: 600; color: var(--ki-teal); text-decoration: none; }
-  .read-tag { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); background: var(--bg-subtle); padding: 0.2rem 0.6rem; border-radius: 4px; }
-  .read-source { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 0.65rem; }
-  .read-note { font-size: 0.95rem; color: var(--text-secondary); }
-  footer { border-top: 1px solid var(--border-hairline); max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; color: var(--text-muted); }
+  body { background: var(--bg); color: var(--ink); font-family: 'Inter', sans-serif; line-height: 1.7; }
+  header { background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+  .nav { max-width: 1000px; margin: auto; padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  .brand { display: flex; align-items: center; gap: 0.7rem; cursor: pointer; }
+  .logo { width: 32px; height: 32px; background: var(--teal); color: #fff; font-family: 'Newsreader', serif; font-weight: 600; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+  .title { font-family: 'Newsreader', serif; font-size: 1.35rem; font-weight: 600; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  .tab-btn { background: transparent; border: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; padding: 0.45rem 0.85rem; border-radius: 6px; cursor: pointer; }
+  .tab-btn:hover { color: var(--teal); background: var(--subtle); }
+  .tab-btn.active { background: var(--teal); color: #fff; }
+  main { max-width: 920px; margin: auto; padding: 2.5rem 1.5rem 4rem; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .eyebrow { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--teal); font-weight: 600; margin-bottom: 0.6rem; }
+  h1 { font-family: 'Newsreader', serif; font-size: 2.2rem; font-weight: 400; line-height: 1.25; margin-bottom: 1.75rem; }
+  .box { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 6px; padding: 1.75rem 2rem; margin-bottom: 2rem; }
+  .box p { font-family: 'Newsreader', serif; font-size: 1.18rem; margin-bottom: 1rem; }
+  .box p:last-child { margin-bottom: 0; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem; }
+  .quote { background: var(--subtle); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; }
+  .quote p { font-family: 'Newsreader', serif; font-style: italic; font-size: 1.05rem; margin-bottom: 0.75rem; }
+  .quote span { font-size: 0.85rem; font-weight: 600; color: var(--teal); }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.25rem; cursor: pointer; }
+  .card:hover { border-color: var(--teal); }
+  .card h3 { font-family: 'Newsreader', serif; color: var(--teal); margin-bottom: 0.35rem; }
+  .card p { font-size: 0.86rem; color: var(--muted); }
+  .verdict { background: var(--tint); border-left: 4px solid var(--teal); padding: 1.1rem 1.4rem; border-radius: 4px; margin: 1.25rem 0; }
+  .report-card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.5rem; margin-bottom: 1.25rem; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.92rem; }
+  th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); padding: 0.6rem; background: var(--bg); }
+  td { padding: 0.65rem 0.6rem; border-bottom: 1px solid var(--subtle); }
+  .read-item { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1.35rem 1.5rem; margin-bottom: 1rem; }
+  .read-item h3 { font-family: 'Newsreader', serif; color: var(--teal); margin-bottom: 0.25rem; }
+  footer { border-top: 1px solid var(--line); max-width: 920px; margin: auto; padding: 1.5rem; font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="nav-container">
-    <div class="brand" onclick="openTab('home')">
-      <div class="brand-mark">KI</div>
-      <span class="brand-name">KI Capital</span>
-    </div>
+  <div class="nav">
+    <div class="brand" onclick="show('home')"><div class="logo">KI</div><span class="title">KI Capital</span></div>
     <nav class="tabs">
-      <button class="tab-btn active" data-tab="home" onclick="openTab('home')">Philosophy</button>
-      <button class="tab-btn" data-tab="daily" onclick="openTab('daily')">Daily</button>
-      <button class="tab-btn" data-tab="weekly" onclick="openTab('weekly')">Weekly</button>
-      <button class="tab-btn" data-tab="global" onclick="openTab('global')">Global Money Flow</button>
-      <button class="tab-btn" data-tab="reads" onclick="openTab('reads')">Good Reads</button>
+      <button class="tab-btn active" id="btn-home" onclick="show('home')">Philosophy</button>
+      <button class="tab-btn" id="btn-daily" onclick="show('daily')">Daily</button>
+      <button class="tab-btn" id="btn-weekly" onclick="show('weekly')">Weekly</button>
+      <button class="tab-btn" id="btn-global" onclick="show('global')">Global Money Flow</button>
+      <button class="tab-btn" id="btn-reads" onclick="show('reads')">Good Reads</button>
     </nav>
   </div>
 </header>
-
 <main>
-  <div id="home" class="page-view active">
-    <div class="hero-eyebrow">Patient Long-Term Capital</div>
-    <h1 class="hero-title">Compounding capital through businesses we understand, and compounding wisdom through shared inquiry.</h1>
-    <div class="manifesto-card">
+  <div id="home" class="view active">
+    <div class="eyebrow">Patient Long-Term Capital</div>
+    <h1>Compounding capital through businesses we understand, and compounding wisdom through shared inquiry.</h1>
+    <div class="box">
       <p>KI Capital is guided by a simple conviction: patient, long-term compounding outperforms the pursuit of rapid, unpredictable growth. We focus on partnering with understandable, enduring businesses we can hold and grow alongside—while staying firmly within our circle of competence.</p>
       <p>We do not share research here to sell data. We share it because knowledge is the highest-compounding asset of all. Our philosophy embraces continuous learning through action: making honest mistakes, studying them calmly, and growing wiser with every market cycle.</p>
     </div>
-    <div class="quotes-grid">
-      <div class="quote-box">
-        <p class="quote-text">“Spend each day trying to be a little wiser than you were when you woke up. Discharge your duties faithfully and well. Step by step you get ahead, but not necessarily in fast spurts... Slug it out one inch at a time, day by day. At the end of the day—if you live long enough—most people get what they deserve.”</p>
-        <span class="quote-author">— Charlie Munger</span>
-      </div>
-      <div class="quote-box">
+    <div class="grid2">
+      <div class="quote"><p>“Spend each day trying to be a little wiser than you were when you woke up. Discharge your duties faithfully and well. Step by step you get ahead, but not necessarily in fast spurts... Slug it out one inch at a time, day by day.”</p><span>— Charlie Munger</span></div>
+      <div class="quote"><p>“Drop by drop is the water pot filled. Likewise, the wise man, gathering it little by little, fills himself with good.”</p><span>— Gautama Buddha (Dhammapada, Verse 122)</span></div>
+    </div>
+    <div class="grid4">
+      <div class="card" onclick="show('daily')"><h3>Daily &rarr;</h3><p>Indian market close regime, institutional FII/DII flows, and volume surges.</p></div>
+      <div class="card" onclick="show('weekly')"><h3>Weekly &rarr;</h3><p>147-industry breadth heatmap, emerging themes, and sector rotation.</p></div>
+      <div class="card" onclick="show('global')"><h3>Global Money Flow &rarr;</h3><p>Cross-border ETF rotations, 13F hedge fund shifts, and global liquidity.</p></div>
+      <div class="card" onclick="show('reads')"><h3>Good Reads &rarr;</h3><p>Curated essays and memos archived from our Evernote reading room.</p></div>
+    </div>
+  </div>
+
+  <div id="daily" class="view">
+    <div class="eyebrow">India Equity Desk</div>
+    <h1>Daily</h1>
+    <div class="verdict">Loading report from your <code>Daily</code> repository file...</div>
+  </div>
+
+  <div id="weekly" class="view">
+    <div class="eyebrow">147-Industry Structural Breadth</div>
+    <h1>Weekly</h1>
+    <div class="verdict">Loading report from your <code>Weekly</code> repository file...</div>
+  </div>
+
+  <div id="global" class="view">
+    <div class="eyebrow">Global Liquidity &amp; Smart Money</div>
+    <h1>Global Money Flow</h1>
+    <div class="verdict">Loading report from your <code>Global Money FLow</code> repository file...</div>
+  </div>
+
+  <div id="reads" class="view">
+    <div class="eyebrow">Evernote Reading Room</div>
+    <h1>Good Reads</h1>
+    <div class="read-item"><h3>The Psychology of Human Misjudgment (Notes)</h3><p><strong>Charlie Munger:</strong> Understanding why smart people make avoidable errors is far more valuable than trying to outsmart the crowd.</p></div>
+    <div class="read-item"><h3>Mastering the Market Cycle — Core Memo Notes</h3><p><strong>Howard Marks:</strong> We never know where we are going, but we ought to know where we are in the pendulum swing between fear and greed.</p></div>
+    <div class="read-item"><h3>The Tails, You Win — How Compounding Actually Works</h3><p><strong>Morgan Housel:</strong> Long-term survival and staying invested through ordinary periods matter infinitely more than heroic short-term calls.</p></div>
+  </div>
+</main>
+<footer><span><strong>KI Capital</strong> — Patient Long-Term Capital</span><span>Educational &amp; knowledge-sharing purposes only.</span></footer>
+<script>
+  var files = {
+    daily: 'Daily',
+    weekly: 'Weekly',
+    global: 'Global%20Money%20FLow'
+  };
+  function show(id) {
+    ['home','daily','weekly','global','reads'].forEach(function(k) {
+      document.getElementById(k).className = (k === id) ? 'view active' : 'view';
+      document.getElementById('btn-' + k).className = (k === id) ? 'tab-btn active' : 'tab-btn';
+    });
+    if (files[id]) {
+      fetch(files[id] + '?v=' + Date.now()).then(function(r) { return r.ok ? r.text() : ''; }).then(function(h) {
+        if (h && h.trim()) {
+          var parser = new DOMParser();
+          var doc = parser.parseFromString(h, 'text/html');
+          document.getElementById(id).innerHTML = doc.body ? doc.body.innerHTML : h;
+        }
+      }).catch(function(){});
+    }
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
